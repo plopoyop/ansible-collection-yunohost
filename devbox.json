@@ -6,7 +6,7 @@
       "git@2.55.0",
       "go-task@3.48.0",
       "podman@6.1.4",
-      "prek@0.4.4",
+      "prek@0.4.10",
       "python314Packages.ansible@14.6.0",
       "python314Packages.molecule@26.8.0",
       "python314Packages.molecule-plugins@25.8.12",
