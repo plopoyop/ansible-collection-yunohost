@@ -5,7 +5,7 @@
       "ansible-lint@25.8.2",
       "git@2.54.0",
       "go-task@3.48.0",
-      "podman@5.8.3",
+      "podman@6.1.4",
       "prek@0.4.4",
       "python313Packages.ansible@14.0.0",
       "python313Packages.molecule@26.6.0",
@@ -14,5 +14,8 @@
       "python313Packages.pytest-ansible@26.6.0",
       "python313Packages.ruff@0.15.17",
       "yamllint@1.38.0"
-    ]
+    ],
+    "env": {
+      "CONTAINERS_STORAGE_CONF": "${DEVBOX_PROJECT_ROOT}/devbox.d/podman/storage.conf"
+    }
 }
