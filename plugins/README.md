@@ -11,6 +11,7 @@
 | `yunohost_firewall` | Manage firewall ports (open, close, UPnP) |
 | `yunohost_settings` | Manage global settings (security, email, network) |
 | `yunohost_app` | Manage applications (install, remove, upgrade, change URL) |
+| `yunohost_app_config` | Configure application config panel settings (secrets masked) |
 | `yunohost_permission` | Manage app permissions (who can access what) |
 
 All modules require `become: true` (root access) on the target YunoHost server.

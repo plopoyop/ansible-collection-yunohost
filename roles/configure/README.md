@@ -12,6 +12,7 @@ Requires `become: true` — all operations need root access.
   - [yunohost_admin_password](#yunohost_admin_password)
   - [yunohost_admin_username](#yunohost_admin_username)
   - [yunohost_apps](#yunohost_apps)
+  - [yunohost_apps_config_no_log](#yunohost_apps_config_no_log)
   - [yunohost_domains](#yunohost_domains)
   - [yunohost_firewall_ports](#yunohost_firewall_ports)
   - [yunohost_force_diskspace](#yunohost_force_diskspace)
@@ -75,7 +76,11 @@ yunohost_admin_username: ''
 
 List of applications to manage. Each entry: name (required),
 state (present/absent/latest), domain (str), path (str), label (str),
-args (dict), force (bool), purge (bool), no_safety_backup (bool)
+args (dict), secret_args (dict, hidden from Ansible output), force (bool), purge (bool),
+no_safety_backup (bool), config (dict, config panel settings applied after
+install/upgrade), secret_config (dict, same as config, hidden from Ansible output; required
+for options the panel declares redact or password).
+An entry with secret_args or secret_config hides its whole task output.
 
 **_Type:_** list<br />
 
@@ -94,6 +99,31 @@ yunohost_apps: []
       path: /
       args:
         admin: admin
+    - name: restic
+      args:
+        repository: "s3:https://s3.example.com/bucket"
+      secret_args:
+        passphrase: "{{ vault_restic_passphrase }}"
+      config:
+        forget_policy: "--keep-daily 7 --keep-weekly 4 --prune"
+      secret_config:
+        environment: |
+          AWS_ACCESS_KEY_ID={{ vault_restic_s3_key_id }}
+          AWS_SECRET_ACCESS_KEY={{ vault_restic_s3_secret_key }}
+```
+
+### yunohost_apps_config_no_log
+
+Hide the output of the yunohost_apps tasks for entries with config. Entries with
+secret_args or secret_config are always hidden. Set to false to debug a
+failing config, only with no secret in config.
+
+**_Type:_** boolean<br />
+
+#### Default value
+
+```YAML
+yunohost_apps_config_no_log: true
 ```
 
 ### yunohost_domains
