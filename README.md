@@ -26,6 +26,7 @@ Ansible collection to install and configure [YunoHost](https://yunohost.org) ser
 | `yunohost_user` | Manage users (create, update, delete) |
 | `yunohost_firewall` | Manage firewall ports (open, close) |
 | `yunohost_app` | Manage applications (install, remove, upgrade) |
+| `yunohost_app_config` | Configure application settings through their config panel |
 | `yunohost_permission` | Manage app permissions (who can access what) |
 
 ## Quick start
