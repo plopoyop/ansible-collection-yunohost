@@ -2,32 +2,37 @@
 # @var yunohost_install_distrib
 # @var yunohost_install_distrib:type: string
 # @var yunohost_install_distrib:description: >
-# YunoHost distribution channel
+# YunoHost distribution channel (stable, testing, unstable).
+# YunoHost 13 on Debian 13 (Trixie) is only available in testing and unstable.
+# On Trixie, YunoHost manages the apt sources from the postinstall on and resets them
+# to the official repository with the stable and testing components.
 yunohost_install_distrib: stable
 
 # @var yunohost_install_force
 # @var yunohost_install_force:type: boolean
 # @var yunohost_install_force:description: >
-# Skip pre-flight checks (docker detection, bind9/apache2 conflict)
+# Skip pre-flight checks (docker detection, bind9/apache2 conflict).
+# Does not bypass the release and channel checks.
 yunohost_install_force: false
 
 # @var yunohost_install_repo_url
 # @var yunohost_install_repo_url:type: string
 # @var yunohost_install_repo_url:description: >
-# YunoHost Debian repository base URL
-yunohost_install_repo_url: http://forge.yunohost.org/debian/
+# YunoHost Debian repository base URL (defaults to the one matching the Debian codename)
+yunohost_install_repo_url: "{{ yunohost_install_repos[yunohost_install_debian_codename].repo_url }}"
 
 # @var yunohost_install_gpg_key_url
 # @var yunohost_install_gpg_key_url:type: string
 # @var yunohost_install_gpg_key_url:description: >
-# YunoHost GPG key URL (used by deb822_repository signed_by)
-yunohost_install_gpg_key_url: https://forge.yunohost.org/yunohost_bookworm.asc
+# YunoHost GPG key URL (defaults to the one matching the Debian codename)
+yunohost_install_gpg_key_url: "{{ yunohost_install_repos[yunohost_install_debian_codename].gpg_key_url }}"
 
 # @var yunohost_install_debian_codename
 # @var yunohost_install_debian_codename:type: string
 # @var yunohost_install_debian_codename:description: >
-# Debian codename to target
-yunohost_install_debian_codename: bookworm
+# Debian codename of the target: bookworm (YunoHost 12) or trixie (YunoHost 13).
+# Detected from the target system, must match it.
+yunohost_install_debian_codename: "{{ ansible_facts['distribution_release'] }}"
 
 # @var yunohost_install_upgrade_system
 # @var yunohost_install_upgrade_system:type: boolean

@@ -5,14 +5,15 @@ Ansible collection to install and configure [YunoHost](https://yunohost.org) ser
 ## Requirements
 
 - Ansible >= 2.15
-- Target: Debian 12 (Bookworm) with YunoHost installed
+- Target: Debian 12 (Bookworm) with YunoHost 12
+- The `install` role also supports Debian 13 (Trixie) with YunoHost 13 (beta, testing channel); modules and the `configure` role are not validated on YunoHost 13 yet
 - `become: true` required (all modules need root access)
 
 ## Roles
 
 | Role | Description |
 |---|---|
-| `plopoyop.yunohost.install` | Install YunoHost on a fresh Debian 12 system |
+| `plopoyop.yunohost.install` | Install YunoHost on a fresh Debian 12 or 13 system |
 | `plopoyop.yunohost.configure` | Configure a YunoHost server (postinstall, settings, domains, users, firewall, apps, permissions) |
 
 ## Modules

@@ -17,17 +17,46 @@
       - ansible_facts["distribution"] not in ['Ubuntu', 'LinuxMint']
     fail_msg: >-
       YunoHost cannot be installed on {{ ansible_facts["distribution"] }}.
-      A raw Debian 12 (Bookworm) system is required.
+      A raw Debian 12 (Bookworm) or 13 (Trixie) system is required.
     quiet: true
 
-- name: Check Debian major version is 12 (Bookworm)
+- name: Check Debian release is supported
   ansible.builtin.assert:
     that:
-      - ansible_facts["distribution_major_version"] == '12'
+      - ansible_facts["distribution_release"] in yunohost_install_repos
     fail_msg: >-
-      YunoHost requires Debian 12 (Bookworm), but this system is running
+      YunoHost requires Debian 12 (Bookworm) or 13 (Trixie), but this system is running
       Debian {{ ansible_facts["distribution_version"] }} ({{ ansible_facts["distribution_release"] }}).
     quiet: true
+
+- name: Check target codename matches the system
+  ansible.builtin.assert:
+    that:
+      - yunohost_install_debian_codename == ansible_facts["distribution_release"]
+    fail_msg: >-
+      yunohost_install_debian_codename is {{ yunohost_install_debian_codename }} but this
+      system is running Debian {{ ansible_facts["distribution_release"] }}. Remove the
+      override, the codename is detected automatically.
+    quiet: true
+
+- name: Check distribution channel is valid
+  ansible.builtin.assert:
+    that:
+      - yunohost_install_distrib in ['stable', 'testing', 'unstable']
+    fail_msg: >-
+      yunohost_install_distrib must be stable, testing or unstable,
+      got {{ yunohost_install_distrib }}.
+    quiet: true
+
+- name: Check distribution channel is available on Trixie
+  ansible.builtin.assert:
+    that:
+      - yunohost_install_distrib != 'stable'
+    fail_msg: >-
+      YunoHost 13 on Debian 13 (Trixie) is in beta and only available in the
+      testing and unstable channels. Set yunohost_install_distrib to testing.
+    quiet: true
+  when: yunohost_install_debian_codename == 'trixie'
 
 - name: Check that systemd is the service manager
   ansible.builtin.assert:

@@ -33,6 +33,8 @@
     - name: Install YunoHost
       ansible.builtin.include_role:
         name: plopoyop.yunohost.install
+      vars:
+        yunohost_install_distrib: "{{ 'testing' if ansible_facts['distribution_release'] == 'trixie' else 'stable' }}"
 
     - name: Install pip
       ansible.builtin.apt:
