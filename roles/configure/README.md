@@ -20,6 +20,8 @@ Requires `become: true` — all operations need root access.
   - [yunohost_main_domain](#yunohost_main_domain)
   - [yunohost_overwrite_root_password](#yunohost_overwrite_root_password)
   - [yunohost_permissions](#yunohost_permissions)
+  - [yunohost_regenconf_force](#yunohost_regenconf_force)
+  - [yunohost_regenconf_hooks](#yunohost_regenconf_hooks)
   - [yunohost_settings_email](#yunohost_settings_email)
   - [yunohost_settings_misc](#yunohost_settings_misc)
   - [yunohost_settings_security](#yunohost_settings_security)
@@ -244,6 +246,45 @@ yunohost_permissions: []
       allowed: [all_users]
     - name: phpmyadmin
       allowed: [admins]
+```
+
+### yunohost_regenconf_force
+
+Default for the force option of yunohost_regenconf_hooks entries (only used when
+a hook changes; use the yunohost_regenconf module to force-regenerate otherwise)
+
+**_Type:_** boolean<br />
+
+#### Default value
+
+```YAML
+yunohost_regenconf_force: false
+```
+
+### yunohost_regenconf_hooks
+
+Custom conf_regen hooks, applied after the postinstall. Each entry: category
+(required, e.g. nginx, postfix, ssh), name (required, suffix of the hook name),
+content (required when present, bash script), priority (int, default 99),
+state (present/absent), force (bool, overwrite manually modified files),
+no_log (bool, hide the task output). A changed hook regenerates its category
+right away and is rolled back if the regeneration fails.
+
+**_Type:_** list<br />
+
+#### Default value
+
+```YAML
+yunohost_regenconf_hooks: []
+```
+
+#### Example usage
+
+```YAML
+  yunohost_regenconf_hooks:
+    - category: "nginx"
+      name: "headers"
+      content: "{{ lookup('ansible.builtin.template', 'nginx_headers.sh.j2') }}"
 ```
 
 ### yunohost_settings_email

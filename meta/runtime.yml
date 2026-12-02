@@ -10,5 +10,7 @@ action_groups:
     - yunohost_firewall
     - yunohost_permission
     - yunohost_postinstall
+    - yunohost_regenconf
+    - yunohost_regenconf_hook
     - yunohost_settings
     - yunohost_user
