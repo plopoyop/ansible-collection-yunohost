@@ -6,6 +6,7 @@
 
 ## ⚙️ Dependencies
 
+- feat\(deps\): switch devbox python packages from python313 to python314 [\#126](https://github.com/plopoyop/ansible-collection-yunohost/pull/126) ([plopoyop](https://github.com/plopoyop))
 - feat\(ci\)!: Update renovatebot/github-action action \(v46.3.15 → v48.0.0\) [\#121](https://github.com/plopoyop/ansible-collection-yunohost/pull/121) ([plopoyop](https://github.com/plopoyop))
 - fix\(ci\): update renovatebot/github-action action \(v46.3.14 → v46.3.15\) [\#120](https://github.com/plopoyop/ansible-collection-yunohost/pull/120) ([plopoyop](https://github.com/plopoyop))
 - fix\(ci\): update renovatebot/github-action action \(v46.3.13 → v46.3.14\) [\#116](https://github.com/plopoyop/ansible-collection-yunohost/pull/116) ([plopoyop](https://github.com/plopoyop))
