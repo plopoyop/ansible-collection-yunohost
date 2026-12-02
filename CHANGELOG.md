@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.1](https://github.com/plopoyop/ansible-collection-yunohost/tree/1.1.1) (2026-12-02)
+
+[Full Changelog](https://github.com/plopoyop/ansible-collection-yunohost/compare/1.1.0...1.1.1)
+
+## ⚙️ Dependencies
+
+- feat\(deps\): update pre-commit hook ansible/ansible-lint \(v26.6.0 → v26.8.0\) [\#93](https://github.com/plopoyop/ansible-collection-yunohost/pull/93) ([plopoyop](https://github.com/plopoyop))
+
 ## [1.1.0](https://github.com/plopoyop/ansible-collection-yunohost/tree/1.1.0) (2026-12-02)
 
 [Full Changelog](https://github.com/plopoyop/ansible-collection-yunohost/compare/1.0.0...1.1.0)
