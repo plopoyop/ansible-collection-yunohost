@@ -202,6 +202,86 @@ class TestAppInstall:
         assert "admin=admin" in call_args
         assert "language=en" in call_args
 
+    def test_secret_args_merged(self, mock_yunohost, ansible_module):
+        """secret_args are merged into the args query string and override args."""
+        mock_app = mock_yunohost
+        mock_app.app_info.return_value = dict(APP_NEXTCLOUD)
+
+        with pytest.raises(AnsibleExitJson):
+            _run_module(
+                mock_app,
+                {
+                    "name": "restic",
+                    "args": {"repository": "s3:bucket", "passphrase": "visible"},
+                    "secret_args": {"passphrase": "s3cret"},
+                },
+                installed_apps=[],
+            )
+
+        call_args = mock_app.app_install.call_args[1]["args"]
+        assert "repository=s3%3Abucket" in call_args
+        assert "passphrase=s3cret" in call_args
+        assert "visible" not in call_args
+
+    def test_secret_args_with_string_args(self, mock_yunohost, ansible_module):
+        mock_app = mock_yunohost
+        mock_app.app_info.return_value = dict(APP_NEXTCLOUD)
+
+        with pytest.raises(AnsibleExitJson):
+            _run_module(
+                mock_app,
+                {
+                    "name": "restic",
+                    "args": "repository=s3:bucket",
+                    "secret_args": {"passphrase": "s3cret"},
+                },
+                installed_apps=[],
+            )
+
+        call_args = mock_app.app_install.call_args[1]["args"]
+        assert "repository=s3%3Abucket" in call_args
+        assert "passphrase=s3cret" in call_args
+
+    def test_settings_not_returned_after_install(self, mock_yunohost, ansible_module):
+        mock_app = mock_yunohost
+        mock_app.app_info.return_value = {
+            **APP_NEXTCLOUD,
+            "settings": {"db_pwd": "s3cret"},
+        }
+
+        with pytest.raises(AnsibleExitJson) as result:
+            _run_module(mock_app, {"name": "nextcloud"}, installed_apps=[])
+
+        assert "settings" not in result.value.args[0]["app_info"]
+
+    def test_hydrated_manifest_doc_not_returned(self, mock_yunohost, ansible_module):
+        mock_app = mock_yunohost
+        mock_app.app_info.return_value = {
+            **APP_NEXTCLOUD,
+            "manifest": {
+                "id": "nextcloud",
+                "doc": {"ADMIN": "db password: s3cret"},
+                "notifications": {"POST_INSTALL": "s3cret"},
+            },
+        }
+
+        with pytest.raises(AnsibleExitJson) as result:
+            _run_module(mock_app, {"name": "nextcloud"}, installed_apps=[])
+
+        assert result.value.args[0]["app_info"]["manifest"] == {"id": "nextcloud"}
+
+    def test_settings_not_returned_when_installed(self, mock_yunohost, ansible_module):
+        mock_app = mock_yunohost
+
+        with pytest.raises(AnsibleExitJson) as result:
+            _run_module(
+                mock_app,
+                {"name": "nextcloud"},
+                installed_apps=[{**APP_NEXTCLOUD, "settings": {"db_pwd": "s3cret"}}],
+            )
+
+        assert "settings" not in result.value.args[0]["app_info"]
+
     def test_app_already_installed(self, mock_yunohost, ansible_module):
         """No change when app is already installed."""
         mock_app = mock_yunohost

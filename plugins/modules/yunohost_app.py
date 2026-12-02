@@ -53,6 +53,14 @@ options:
       - C(domain) and C(path) are automatically included from their dedicated parameters.
       - Use this for app-specific settings (e.g. C(admin), C(language), C(is_public)).
     type: raw
+  secret_args:
+    description:
+      - Installation arguments that must not appear in Ansible output (passwords, tokens).
+      - Merged into O(args); a key set in both takes the value from O(secret_args).
+      - YunoHost keeps install arguments in its operation logs unless the app's install
+        question is of type C(password).
+    type: dict
+    version_added: "1.1.0"
   force:
     description:
       - Force installation of experimental/low-quality apps without confirmation.
@@ -99,6 +107,14 @@ EXAMPLES = r"""
       admin: admin
       language: en
 
+- name: Install with a secret argument
+  plopoyop.yunohost.yunohost_app:
+    name: restic
+    args:
+      repository: "s3:https://s3.example.com/bucket"
+    secret_args:
+      passphrase: "{{ restic_passphrase }}"
+
 - name: Upgrade an app
   plopoyop.yunohost.yunohost_app:
     name: nextcloud
@@ -123,7 +139,10 @@ app:
   returned: always
   sample: nextcloud
 app_info:
-  description: Application information after the operation (when state=present or latest).
+  description:
+    - Application information after the operation (when state=present or latest).
+    - The app settings, and the manifest doc and notifications built from them, are not
+      included, as they contain generated secrets.
   type: dict
   returned: when app is installed
   sample:
@@ -162,15 +181,33 @@ def _build_install_args(module):
             for key, values in parse_qs(extra).items():
                 params[key] = values[0] if len(values) == 1 else values
 
+    if module.params["secret_args"]:
+        params.update(module.params["secret_args"])
+
     if not params:
         return None
     return urlencode(params)
 
 
+def _public_info(info):
+    """Drop the app settings, which hold generated secrets (db_pwd, etc.).
+
+    The manifest doc and notifications are hydrated with those settings too.
+    """
+    public = {k: v for k, v in info.items() if k != "settings"}
+    if isinstance(public.get("manifest"), dict):
+        public["manifest"] = {
+            k: v
+            for k, v in public["manifest"].items()
+            if k not in ("doc", "notifications")
+        }
+    return public
+
+
 def _get_installed_apps(app_list):
     """Return a dict of installed app IDs -> app info."""
     result = app_list(full=True)
-    return {app["id"]: app for app in result.get("apps", [])}
+    return {app["id"]: _public_info(app) for app in result.get("apps", [])}
 
 
 def _app_has_upgrade(app_info_fn, app_id):
@@ -205,6 +242,7 @@ def main():
             path=dict(type="str"),
             label=dict(type="str"),
             args=dict(type="raw"),
+            secret_args=dict(type="dict", no_log=True),
             force=dict(type="bool", default=False),
             purge=dict(type="bool", default=False),
             no_safety_backup=dict(type="bool", default=False),
@@ -289,7 +327,7 @@ def main():
                     if not changed:
                         module.exit_json(changed=False, app=name, app_info=current)
 
-                    info = app_info(name, full=True)
+                    info = _public_info(app_info(name, full=True))
                     module.exit_json(
                         changed=True,
                         app=name,
@@ -304,7 +342,7 @@ def main():
 
                 _do_install(module, app_install)
 
-                info = app_info(name, full=True)
+                info = _public_info(app_info(name, full=True))
                 module.exit_json(
                     changed=True,
                     app=name,
@@ -328,7 +366,7 @@ def main():
 
                     _do_install(module, app_install)
 
-                    info = app_info(name, full=True)
+                    info = _public_info(app_info(name, full=True))
                     module.exit_json(changed=True, app=name, app_info=info)
 
                 has_upgrade = _app_has_upgrade(app_info, name)
@@ -354,7 +392,7 @@ def main():
                     ignore_yunohost_version=module.params["ignore_yunohost_version"],
                 )
 
-                info = app_info(name, full=True)
+                info = _public_info(app_info(name, full=True))
                 module.exit_json(changed=True, app=name, app_info=info)
 
         finally:
