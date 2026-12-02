@@ -6,6 +6,7 @@
 
 ## 🚀 New Features
 
+- feat: manage app config panels and secrets [\#125](https://github.com/plopoyop/ansible-collection-yunohost/pull/125) ([plopoyop](https://github.com/plopoyop))
 - feat\(install\): support YunoHost 13 on Debian trixie [\#123](https://github.com/plopoyop/ansible-collection-yunohost/pull/123) ([plopoyop](https://github.com/plopoyop))
 - feat: align with YunoHost 12.1.43 [\#122](https://github.com/plopoyop/ansible-collection-yunohost/pull/122) ([plopoyop](https://github.com/plopoyop))
 
