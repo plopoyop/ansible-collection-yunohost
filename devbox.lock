@@ -344,73 +344,59 @@
         }
       }
     },
-    "python313Packages.ansible@14.0.0": {
-      "last_modified": "2026-06-27T07:37:20Z",
-      "resolved": "github:NixOS/nixpkgs/3d46470bb3030020f7e1361f33514854f5bfa86d#python313Packages.ansible",
+    "python314Packages.ansible@14.6.0": {
+      "last_modified": "2026-11-30T15:28:41Z",
+      "resolved": "github:NixOS/nixpkgs/19160084b0cc42000496021458929aa1b5c34f81#python314Packages.ansible",
       "source": "devbox-search",
-      "version": "14.0.0",
+      "version": "14.6.0",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/wvvq87fk7mbri3qxqyc9b2mwrz6qirjb-python3.13-ansible-14.0.0",
+              "path": "/nix/store/w6hcfsbzlbj4f3j9pncj82mla21kn4b7-python3.14-ansible-14.6.0",
               "default": true
             },
             {
               "name": "dist",
-              "path": "/nix/store/1kjipjckb4w89hhk3mw9v7zdlyv48ggn-python3.13-ansible-14.0.0-dist"
+              "path": "/nix/store/86abhfg95bs0ifzcscxdv9z49vjgf0hx-python3.14-ansible-14.6.0-dist"
             }
           ],
-          "store_path": "/nix/store/wvvq87fk7mbri3qxqyc9b2mwrz6qirjb-python3.13-ansible-14.0.0"
+          "store_path": "/nix/store/w6hcfsbzlbj4f3j9pncj82mla21kn4b7-python3.14-ansible-14.6.0"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/lvxzz0k6n1nh586gayzmb9fr0wpc50f6-python3.13-ansible-14.0.0",
+              "path": "/nix/store/097gj7ywghlpqbw8a4dgqm2mqgipgn8d-python3.14-ansible-14.6.0",
               "default": true
             },
             {
               "name": "dist",
-              "path": "/nix/store/xrxnzzhhq1vghcg8mfbynycmzfflzz0g-python3.13-ansible-14.0.0-dist"
+              "path": "/nix/store/kcvi9bzdamyias5vfla6hzsp4qwia48d-python3.14-ansible-14.6.0-dist"
             }
           ],
-          "store_path": "/nix/store/lvxzz0k6n1nh586gayzmb9fr0wpc50f6-python3.13-ansible-14.0.0"
-        },
-        "x86_64-darwin": {
-          "outputs": [
-            {
-              "name": "out",
-              "path": "/nix/store/1d29l0vkd2syxmkh1nhg31x8fgli6z3m-python3.13-ansible-14.0.0",
-              "default": true
-            },
-            {
-              "name": "dist",
-              "path": "/nix/store/c2p88m3gqzz033ybphc5smqz13v8lgwq-python3.13-ansible-14.0.0-dist"
-            }
-          ],
-          "store_path": "/nix/store/1d29l0vkd2syxmkh1nhg31x8fgli6z3m-python3.13-ansible-14.0.0"
+          "store_path": "/nix/store/097gj7ywghlpqbw8a4dgqm2mqgipgn8d-python3.14-ansible-14.6.0"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/y8nk09rahmm6m0ns3akh59pd5cm74jy3-python3.13-ansible-14.0.0",
+              "path": "/nix/store/ihgm98d6vwg524g8ciqdkgfrlp3m7s3j-python3.14-ansible-14.6.0",
               "default": true
             },
             {
               "name": "dist",
-              "path": "/nix/store/d3az553nc2x6smv2mfd6saswm8a54b75-python3.13-ansible-14.0.0-dist"
+              "path": "/nix/store/07hn5y74sf2f1wcqq9d58ariajn82lvn-python3.14-ansible-14.6.0-dist"
             }
           ],
-          "store_path": "/nix/store/y8nk09rahmm6m0ns3akh59pd5cm74jy3-python3.13-ansible-14.0.0"
+          "store_path": "/nix/store/ihgm98d6vwg524g8ciqdkgfrlp3m7s3j-python3.14-ansible-14.6.0"
         }
       }
     },
-    "python313Packages.molecule-plugins@25.8.12": {
-      "last_modified": "2026-06-11T01:27:03Z",
-      "resolved": "github:NixOS/nixpkgs/b503dde361500433ca25a32e8f4d218bf58fb659#python313Packages.molecule-plugins",
+    "python314Packages.molecule-plugins@25.8.12": {
+      "last_modified": "2026-11-30T15:28:41Z",
+      "resolved": "github:NixOS/nixpkgs/19160084b0cc42000496021458929aa1b5c34f81#python314Packages.molecule-plugins",
       "source": "devbox-search",
       "version": "25.8.12",
       "systems": {
@@ -418,63 +404,113 @@
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/rqifd28w8xhj0akdqv5qz4c4p3frpdmn-python3.13-molecule-plugins-25.8.12",
+              "path": "/nix/store/xb9cvxjvq30p56g6wkbv9vk3dqaz5jhb-python3.14-molecule-plugins-25.8.12",
               "default": true
             },
             {
               "name": "dist",
-              "path": "/nix/store/nx5kgqz99w038wvhc66mzx6x43643llb-python3.13-molecule-plugins-25.8.12-dist"
+              "path": "/nix/store/2gfivqnw08rss88vvfpmq9cnizr8x8ms-python3.14-molecule-plugins-25.8.12-dist"
             }
           ],
-          "store_path": "/nix/store/rqifd28w8xhj0akdqv5qz4c4p3frpdmn-python3.13-molecule-plugins-25.8.12"
+          "store_path": "/nix/store/xb9cvxjvq30p56g6wkbv9vk3dqaz5jhb-python3.14-molecule-plugins-25.8.12"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/lqvk91nmc8glg1znpmm4924yqhmydrjf-python3.13-molecule-plugins-25.8.12",
+              "path": "/nix/store/h0b1375p7hpsg33q56b9r1r38fdr0nqb-python3.14-molecule-plugins-25.8.12",
               "default": true
             },
             {
               "name": "dist",
-              "path": "/nix/store/1lg3v7ygqwf0r1pv8yj1p5di93bd652c-python3.13-molecule-plugins-25.8.12-dist"
+              "path": "/nix/store/fc6401irxpf6whdv258ddlhda23mdpyb-python3.14-molecule-plugins-25.8.12-dist"
             }
           ],
-          "store_path": "/nix/store/lqvk91nmc8glg1znpmm4924yqhmydrjf-python3.13-molecule-plugins-25.8.12"
+          "store_path": "/nix/store/h0b1375p7hpsg33q56b9r1r38fdr0nqb-python3.14-molecule-plugins-25.8.12"
         },
         "x86_64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/i4gbs09hby22dysib03bn25a9j5ivhdx-python3.13-molecule-plugins-25.8.12",
+              "path": "/nix/store/h0h2l64bvqw0cjw48pah13i7833dcpjv-python3.14-molecule-plugins-25.8.12",
               "default": true
             },
             {
               "name": "dist",
-              "path": "/nix/store/4zs6a0nqs00kxjk9wg0krkzrkrqcfm28-python3.13-molecule-plugins-25.8.12-dist"
+              "path": "/nix/store/z677lm0f0kmmb9kbsk6i6vd4pgdxpiyc-python3.14-molecule-plugins-25.8.12-dist"
             }
           ],
-          "store_path": "/nix/store/i4gbs09hby22dysib03bn25a9j5ivhdx-python3.13-molecule-plugins-25.8.12"
+          "store_path": "/nix/store/h0h2l64bvqw0cjw48pah13i7833dcpjv-python3.14-molecule-plugins-25.8.12"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/frv5vplnkpq1lq62ap4js0shw1a7wbrn-python3.13-molecule-plugins-25.8.12",
+              "path": "/nix/store/h58d78j29d5bl101pn9z0pfjl7pwnk72-python3.14-molecule-plugins-25.8.12",
               "default": true
             },
             {
               "name": "dist",
-              "path": "/nix/store/gadjdj1cc03lia6rj3fq98m7bwq39z2i-python3.13-molecule-plugins-25.8.12-dist"
+              "path": "/nix/store/rpsllza86slpyy4sxkzlgxan5y5s06ii-python3.14-molecule-plugins-25.8.12-dist"
             }
           ],
-          "store_path": "/nix/store/frv5vplnkpq1lq62ap4js0shw1a7wbrn-python3.13-molecule-plugins-25.8.12"
+          "store_path": "/nix/store/h58d78j29d5bl101pn9z0pfjl7pwnk72-python3.14-molecule-plugins-25.8.12"
         }
       }
     },
-    "python313Packages.molecule@26.6.0": {
-      "last_modified": "2026-07-03T16:41:56Z",
-      "resolved": "github:NixOS/nixpkgs/0c190cd98e1f30cdbeff0ca149b2b17564a4a30e#python313Packages.molecule",
+    "python314Packages.molecule@26.8.0": {
+      "last_modified": "2026-11-30T15:28:41Z",
+      "resolved": "github:NixOS/nixpkgs/19160084b0cc42000496021458929aa1b5c34f81#python314Packages.molecule",
+      "source": "devbox-search",
+      "version": "26.8.0",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/790xvksvln7274hnj5akrnf0xzp4j8cj-python3.14-molecule-26.8.0",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/1f0idv6df8w4aalmrlm793r9sxwx69sr-python3.14-molecule-26.8.0-dist"
+            }
+          ],
+          "store_path": "/nix/store/790xvksvln7274hnj5akrnf0xzp4j8cj-python3.14-molecule-26.8.0"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/mkiykh9adjvz9pkv89ffmixl3zka9bs1-python3.14-molecule-26.8.0",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/k1mfxwlxc30wdw7myv65qb4mhfc92s3h-python3.14-molecule-26.8.0-dist"
+            }
+          ],
+          "store_path": "/nix/store/mkiykh9adjvz9pkv89ffmixl3zka9bs1-python3.14-molecule-26.8.0"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/5pzc28yaqlngkphaajwdp9v6in0klg4v-python3.14-molecule-26.8.0",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/yn73sww318wmjyrdcvl4q06akp9bvpia-python3.14-molecule-26.8.0-dist"
+            }
+          ],
+          "store_path": "/nix/store/5pzc28yaqlngkphaajwdp9v6in0klg4v-python3.14-molecule-26.8.0"
+        }
+      }
+    },
+    "python314Packages.pytest-ansible@26.6.0": {
+      "last_modified": "2026-11-30T15:28:41Z",
+      "resolved": "github:NixOS/nixpkgs/19160084b0cc42000496021458929aa1b5c34f81#python314Packages.pytest-ansible",
       "source": "devbox-search",
       "version": "26.6.0",
       "systems": {
@@ -482,251 +518,155 @@
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/hcffwhxi7ar3smj7pd84bag5sia3dg1f-python3.13-molecule-26.6.0",
+              "path": "/nix/store/s5xzasgm04cqji5r593pgmshizw9qp34-python3.14-pytest-ansible-26.6.0",
               "default": true
             },
             {
               "name": "dist",
-              "path": "/nix/store/pk37mldxc8gfmg9gwynalbbz49xz43nd-python3.13-molecule-26.6.0-dist"
+              "path": "/nix/store/cfpgx1ih483xx2k0wsfsdnxld24s43hp-python3.14-pytest-ansible-26.6.0-dist"
             }
           ],
-          "store_path": "/nix/store/hcffwhxi7ar3smj7pd84bag5sia3dg1f-python3.13-molecule-26.6.0"
+          "store_path": "/nix/store/s5xzasgm04cqji5r593pgmshizw9qp34-python3.14-pytest-ansible-26.6.0"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/0wfj1h8sh7sfb90mqyhnac575j2vkalg-python3.13-molecule-26.6.0",
+              "path": "/nix/store/a1gl573adcpn7v3nf4p9qziqpq8nzm66-python3.14-pytest-ansible-26.6.0",
               "default": true
             },
             {
               "name": "dist",
-              "path": "/nix/store/yb6kc12hgjzn39fpkbcaz17chdp610hg-python3.13-molecule-26.6.0-dist"
+              "path": "/nix/store/gw5pk17w62aj8wczr99aqw7098vlhn55-python3.14-pytest-ansible-26.6.0-dist"
             }
           ],
-          "store_path": "/nix/store/0wfj1h8sh7sfb90mqyhnac575j2vkalg-python3.13-molecule-26.6.0"
-        },
-        "x86_64-darwin": {
-          "outputs": [
-            {
-              "name": "out",
-              "path": "/nix/store/3k7v1bwv4hsanfv7q5fhhwrk0jvq4fmm-python3.13-molecule-26.6.0",
-              "default": true
-            },
-            {
-              "name": "dist",
-              "path": "/nix/store/gjf592qaqh8i53gwz3x6h868lzxa5xkh-python3.13-molecule-26.6.0-dist"
-            }
-          ],
-          "store_path": "/nix/store/3k7v1bwv4hsanfv7q5fhhwrk0jvq4fmm-python3.13-molecule-26.6.0"
+          "store_path": "/nix/store/a1gl573adcpn7v3nf4p9qziqpq8nzm66-python3.14-pytest-ansible-26.6.0"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/0nkq8ijy6xff53snr42562724hd1v2i8-python3.13-molecule-26.6.0",
+              "path": "/nix/store/y90p4za835ziajsmlw5l7pmmv1i78cac-python3.14-pytest-ansible-26.6.0",
               "default": true
             },
             {
               "name": "dist",
-              "path": "/nix/store/fy558xd451dsnqhzdx268c06rbncvfpg-python3.13-molecule-26.6.0-dist"
+              "path": "/nix/store/r1mv7kb2mnv9cg3whbg5fy778sfqy1i4-python3.14-pytest-ansible-26.6.0-dist"
             }
           ],
-          "store_path": "/nix/store/0nkq8ijy6xff53snr42562724hd1v2i8-python3.13-molecule-26.6.0"
+          "store_path": "/nix/store/y90p4za835ziajsmlw5l7pmmv1i78cac-python3.14-pytest-ansible-26.6.0"
         }
       }
     },
-    "python313Packages.pytest-ansible@26.6.0": {
-      "last_modified": "2026-07-11T07:21:12Z",
-      "resolved": "github:NixOS/nixpkgs/770b9bbb84018993c8f009d437fff6c2e3077037#python313Packages.pytest-ansible",
+    "python314Packages.pytest@9.1.1": {
+      "last_modified": "2026-11-30T15:28:41Z",
+      "resolved": "github:NixOS/nixpkgs/19160084b0cc42000496021458929aa1b5c34f81#python314Packages.pytest",
       "source": "devbox-search",
-      "version": "26.6.0",
+      "version": "9.1.1",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/ldljr0bkj6v20yc2schqhrx2bp400kfs-python3.13-pytest-ansible-26.6.0",
+              "path": "/nix/store/m132w98hq55bz6apnrl554q6ghpb57pc-python3.14-pytest-9.1.1",
               "default": true
             },
             {
               "name": "dist",
-              "path": "/nix/store/h1310l85ga454ra1a681h4j4bk7i2r71-python3.13-pytest-ansible-26.6.0-dist"
+              "path": "/nix/store/kc46cpbsyicm8s389shnhpghmlgggpz8-python3.14-pytest-9.1.1-dist"
+            },
+            {
+              "name": "testout",
+              "path": "/nix/store/7gkk3kdnh1bc9v6j718qvvfdqc2jb61r-python3.14-pytest-9.1.1-testout"
             }
           ],
-          "store_path": "/nix/store/ldljr0bkj6v20yc2schqhrx2bp400kfs-python3.13-pytest-ansible-26.6.0"
+          "store_path": "/nix/store/m132w98hq55bz6apnrl554q6ghpb57pc-python3.14-pytest-9.1.1"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/ipp7gkxjvh7dhxz7y2j3b06nfkkpyrvh-python3.13-pytest-ansible-26.6.0",
+              "path": "/nix/store/1gh1n7snhh2x7hx0gn4dw6xr5f7wpj23-python3.14-pytest-9.1.1",
               "default": true
             },
             {
               "name": "dist",
-              "path": "/nix/store/3z82b8fir6715bj7pfsfhr7hkyn62iiy-python3.13-pytest-ansible-26.6.0-dist"
+              "path": "/nix/store/lz7m4v4xbhb8mvzb883fwl06br4zsvr0-python3.14-pytest-9.1.1-dist"
+            },
+            {
+              "name": "testout",
+              "path": "/nix/store/rk71pgiyx0vrlngwzx2rm8zcllr35j0k-python3.14-pytest-9.1.1-testout"
             }
           ],
-          "store_path": "/nix/store/ipp7gkxjvh7dhxz7y2j3b06nfkkpyrvh-python3.13-pytest-ansible-26.6.0"
+          "store_path": "/nix/store/1gh1n7snhh2x7hx0gn4dw6xr5f7wpj23-python3.14-pytest-9.1.1"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/a9rljhbkiin9ncinrr94m2dm9a1hkv1a-python3.13-pytest-ansible-26.6.0",
+              "path": "/nix/store/9fkgiyhry8cx0qb9z79z90z3l04hdy1a-python3.14-pytest-9.1.1",
               "default": true
             },
             {
               "name": "dist",
-              "path": "/nix/store/s105p1k760ip5778yljrabpxvgx47f3f-python3.13-pytest-ansible-26.6.0-dist"
+              "path": "/nix/store/sc5shrhrq5fmcwyjxpn139qn39cb0mzm-python3.14-pytest-9.1.1-dist"
+            },
+            {
+              "name": "testout",
+              "path": "/nix/store/0y2n8dsa6b44k06jmhws86jdr12glg7h-python3.14-pytest-9.1.1-testout"
             }
           ],
-          "store_path": "/nix/store/a9rljhbkiin9ncinrr94m2dm9a1hkv1a-python3.13-pytest-ansible-26.6.0"
+          "store_path": "/nix/store/9fkgiyhry8cx0qb9z79z90z3l04hdy1a-python3.14-pytest-9.1.1"
         }
       }
     },
-    "python313Packages.pytest@9.0.3": {
-      "last_modified": "2026-05-22T18:39:28Z",
-      "resolved": "github:NixOS/nixpkgs/a0991c886dc83e6e9de01d5266e4842985b1850e#python313Packages.pytest",
+    "python314Packages.ruff@0.15.22": {
+      "last_modified": "2026-07-29T04:59:45Z",
+      "resolved": "github:NixOS/nixpkgs/9bc02893134c733dd85de46ee4fb2fac696b5529#python314Packages.ruff",
       "source": "devbox-search",
-      "version": "9.0.3",
+      "version": "0.15.22",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/bx9hk4sq4gl0zknirz31kfknkzdfnlf2-python3.13-pytest-9.0.3",
+              "path": "/nix/store/ld3xqswblw9vsn7x63gw1rqxqb740wpj-python3.14-ruff-0.15.22",
               "default": true
             },
             {
               "name": "dist",
-              "path": "/nix/store/m34c1zxzs1wxicgvc4d4bfv8s4b45b84-python3.13-pytest-9.0.3-dist"
-            },
-            {
-              "name": "testout",
-              "path": "/nix/store/nlpa8xvsxi8azw5i2xpykiw6gdy95n3k-python3.13-pytest-9.0.3-testout"
+              "path": "/nix/store/gbncflgxgs2ys4d7g4fyji1y5shs0dyc-python3.14-ruff-0.15.22-dist"
             }
           ],
-          "store_path": "/nix/store/bx9hk4sq4gl0zknirz31kfknkzdfnlf2-python3.13-pytest-9.0.3"
+          "store_path": "/nix/store/ld3xqswblw9vsn7x63gw1rqxqb740wpj-python3.14-ruff-0.15.22"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/aqn0q8wpg6biijl07fz6321f7bdiibm1-python3.13-pytest-9.0.3",
-              "default": true
-            },
-            {
-              "name": "testout",
-              "path": "/nix/store/fw8g85b3qwhdqqjhb067545a4xzs8qjm-python3.13-pytest-9.0.3-testout"
-            },
-            {
-              "name": "dist",
-              "path": "/nix/store/nhiybr2ad3gn70lnldsp63l8vcry8xwz-python3.13-pytest-9.0.3-dist"
-            }
-          ],
-          "store_path": "/nix/store/aqn0q8wpg6biijl07fz6321f7bdiibm1-python3.13-pytest-9.0.3"
-        },
-        "x86_64-darwin": {
-          "outputs": [
-            {
-              "name": "out",
-              "path": "/nix/store/2xqabipipmxak0dj6sqx5bn8kbf46xzg-python3.13-pytest-9.0.3",
+              "path": "/nix/store/jw4k6c9x3pg7969iyydlxvladf379n5q-python3.14-ruff-0.15.22",
               "default": true
             },
             {
               "name": "dist",
-              "path": "/nix/store/vnzli3xjqham1v90vyh16v0r2xk62h3d-python3.13-pytest-9.0.3-dist"
-            },
-            {
-              "name": "testout",
-              "path": "/nix/store/2kg7lhh6f5fvfyqhvn9p3ikpcgk9ra6k-python3.13-pytest-9.0.3-testout"
+              "path": "/nix/store/ilx5742il9rydsi69byj2am266lhmins-python3.14-ruff-0.15.22-dist"
             }
           ],
-          "store_path": "/nix/store/2xqabipipmxak0dj6sqx5bn8kbf46xzg-python3.13-pytest-9.0.3"
+          "store_path": "/nix/store/jw4k6c9x3pg7969iyydlxvladf379n5q-python3.14-ruff-0.15.22"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/w16y0pnha1p2bkbsksilrwrw7l7n3hnx-python3.13-pytest-9.0.3",
+              "path": "/nix/store/rlxnbgcf94gwjylnasd32c6g61msnwvj-python3.14-ruff-0.15.22",
               "default": true
             },
             {
               "name": "dist",
-              "path": "/nix/store/c8qv57r66sgcx7azis688hnb2a16inw7-python3.13-pytest-9.0.3-dist"
-            },
-            {
-              "name": "testout",
-              "path": "/nix/store/kn127c8aa23izfgwhd0d6p6i1k8m0whg-python3.13-pytest-9.0.3-testout"
+              "path": "/nix/store/xv6h2c5f3r3wfqzzihz1k97xf17lq1q8-python3.14-ruff-0.15.22-dist"
             }
           ],
-          "store_path": "/nix/store/w16y0pnha1p2bkbsksilrwrw7l7n3hnx-python3.13-pytest-9.0.3"
-        }
-      }
-    },
-    "python313Packages.ruff@0.15.17": {
-      "last_modified": "2026-06-16T10:57:20Z",
-      "resolved": "github:NixOS/nixpkgs/3e41b24abd260e8f71dbe2f5737d24122f972158#python313Packages.ruff",
-      "source": "devbox-search",
-      "version": "0.15.17",
-      "systems": {
-        "aarch64-darwin": {
-          "outputs": [
-            {
-              "name": "out",
-              "path": "/nix/store/4wlihb2r09yl9mg67l05wgmizkp6wmiz-python3.13-ruff-0.15.17",
-              "default": true
-            },
-            {
-              "name": "dist",
-              "path": "/nix/store/0vg7is61hp8mg3b32ibrhbx2zg4icgh6-python3.13-ruff-0.15.17-dist"
-            }
-          ],
-          "store_path": "/nix/store/4wlihb2r09yl9mg67l05wgmizkp6wmiz-python3.13-ruff-0.15.17"
-        },
-        "aarch64-linux": {
-          "outputs": [
-            {
-              "name": "out",
-              "path": "/nix/store/s7m100vh5q7wfqqrhf99kfvd46qqxb33-python3.13-ruff-0.15.17",
-              "default": true
-            },
-            {
-              "name": "dist",
-              "path": "/nix/store/3487krk4g54x80w73pjvwcfrdf73h3cm-python3.13-ruff-0.15.17-dist"
-            }
-          ],
-          "store_path": "/nix/store/s7m100vh5q7wfqqrhf99kfvd46qqxb33-python3.13-ruff-0.15.17"
-        },
-        "x86_64-darwin": {
-          "outputs": [
-            {
-              "name": "out",
-              "path": "/nix/store/hvhpbvbx4jbah1xg2kvhlh1blng1ksrh-python3.13-ruff-0.15.17",
-              "default": true
-            },
-            {
-              "name": "dist",
-              "path": "/nix/store/nzhs10bsbvbflik2clcsl37gp7bnrsc8-python3.13-ruff-0.15.17-dist"
-            }
-          ],
-          "store_path": "/nix/store/hvhpbvbx4jbah1xg2kvhlh1blng1ksrh-python3.13-ruff-0.15.17"
-        },
-        "x86_64-linux": {
-          "outputs": [
-            {
-              "name": "out",
-              "path": "/nix/store/1msmpvr9fsyfc79d2071h1ca38d695pf-python3.13-ruff-0.15.17",
-              "default": true
-            },
-            {
-              "name": "dist",
-              "path": "/nix/store/brlj73li9pjyngigb9gg6hlnhk5mz4yx-python3.13-ruff-0.15.17-dist"
-            }
-          ],
-          "store_path": "/nix/store/1msmpvr9fsyfc79d2071h1ca38d695pf-python3.13-ruff-0.15.17"
+          "store_path": "/nix/store/rlxnbgcf94gwjylnasd32c6g61msnwvj-python3.14-ruff-0.15.22"
         }
       }
     },
