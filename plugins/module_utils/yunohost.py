@@ -57,6 +57,10 @@ def init_yunohost():
     if not os.path.isdir(logdir):
         os.makedirs(logdir, 0o750, exist_ok=True)
 
+    # Same umask as the YunoHost CLI/API (12.1.41+), otherwise files created by
+    # YunoHost inherit the become shell's umask.
+    os.umask(0o022)
+
     from yunohost import init as _yunohost_init
 
     lock = _yunohost_init(interface="cli")

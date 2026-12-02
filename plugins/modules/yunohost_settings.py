@@ -22,12 +22,37 @@ options:
     description:
       - Dictionary of settings to apply.
       - Only settings that differ from the current state will be changed.
-      - "Security: C(admin_strength), C(user_strength) (select): password strength."
-      - "SSH: C(ssh_port) (int), C(ssh_compatibility) (select), C(ssh_password_authentication) (bool)."
-      - "NGINX: C(nginx_redirect_to_https) (bool), C(nginx_compatibility) (select)."
-      - "Email: C(pop3_enabled) (bool), C(smtp_relay_enabled) (bool), C(smtp_relay_host) (str)."
-      - "Network: C(dns_exposure) (select), C(dns_custom_resolvers_enabled) (bool)."
+      - Settings shown only when another one is enabled (e.g. C(smtp_relay_host) with
+        C(smtp_relay_enabled), C(tmpfs_max_size) with C(tmpfs_enabled)) are ignored by
+        YunoHost while that toggle is off. Set the toggle in the same call.
+      - "Security: C(admin_strength), C(user_strength) (select: 1-4), C(passwordless_sudo) (bool),
+        C(security_experimental_enabled) (bool)."
+      - "SSH: C(ssh_port) (int), C(ssh_compatibility) (select: intermediate, modern, paranoid),
+        C(ssh_password_authentication) (bool). C(paranoid) requires an OpenSSH 9+ client:
+        older clients, including the Ansible controller, can no longer connect."
+      - "NGINX: C(nginx_redirect_to_https) (bool), C(nginx_compatibility) (select: intermediate, modern)."
+      - "Postfix: C(postfix_compatibility) (select: intermediate, modern)."
+      - "Webadmin: C(webadmin_allowlist_enabled) (bool), C(webadmin_allowlist) (tags)."
+      - "Portal: C(portal_allow_edit_email), C(portal_allow_edit_email_alias),
+        C(portal_allow_edit_email_forward) (bool)."
+      - "Email: C(pop3_enabled), C(smtp_allow_ipv6), C(smtp_relay_enabled), C(enable_blocklists) (bool),
+        C(smtp_relay_host), C(smtp_relay_user) (str), C(smtp_relay_port) (int),
+        C(smtp_relay_password) (password), C(smtp_backup_mx_domains),
+        C(smtp_backup_mx_emails_whitelisted) (str)."
+      - "Network: C(dns_exposure) (select: both, ipv4, ipv6), C(dns_custom_resolvers_enabled) (bool),
+        C(dns_custom_resolvers_list) (tags, at least two resolvers)."
+      - "TLS passthrough: C(tls_passthrough_enabled) (bool), C(tls_passthrough_list)
+        (tags, C(DOMAIN;DESTINATION;DESTPORT) items)."
       - "Misc: C(backup_compress_tar_archives) (bool)."
+      - "Storage: C(tmpfs_enabled) (bool), C(tmpfs_max_size) (str, e.g. C(25%), C(2G), C(512M)).
+        Switching tmpfs on or off takes effect after a reboot. C(tmpfs_enabled=false) is
+        never stored (it is the default) and is read back from the current C(/tmp) mount,
+        so it reports a change on every run while C(/tmp) is still a tmpfs mount."
+      - "Tags options take a list or a comma-separated string. Select options take their
+        choice key as a string or number."
+      - "C(root_password) and C(root_password_confirm) are not supported (never read back)."
+      - Password values (e.g. C(smtp_relay_password)) are masked in the output; use C(no_log)
+        on the task to also hide them from the module invocation.
     required: true
     type: dict
 author:
@@ -86,6 +111,13 @@ from ansible_collections.plopoyop.yunohost.plugins.module_utils.yunohost import 
 
 CONFIG_TOML_PATH = "/usr/share/yunohost/config_global.toml"
 
+# Always read back as "" by YunoHost
+UNSUPPORTED_SETTINGS = ("root_password", "root_password_confirm")
+READONLY_TYPES = ("alert", "display_text", "markdown", "button")
+MASK = "********"
+YES = ("1", "yes", "y", "true", "t", "on")
+NO = ("0", "no", "n", "false", "f", "off")
+
 
 def _build_key_path_map():
     """Build a mapping of option_id -> full key path (panel.section.option).
@@ -117,6 +149,28 @@ def _build_key_path_map():
     return key_map
 
 
+def _build_type_map():
+    """Build a mapping of option_id -> option type from the TOML definition."""
+    import toml
+
+    config = toml.load(CONFIG_TOML_PATH)
+    types = {}
+    for panel in config.values():
+        if not isinstance(panel, dict):
+            continue
+        for section in panel.values():
+            if not isinstance(section, dict):
+                continue
+            for option_key, option in section.items():
+                if isinstance(option, dict) and "type" in option:
+                    types[option_key.split(".")[-1]] = option["type"]
+    return types
+
+
+def _mask(settings, secret_keys):
+    return {k: (MASK if k in secret_keys else v) for k, v in settings.items()}
+
+
 def _get_current_value(settings_get, full_key):
     """Read the current value of a single setting by its full key path."""
     try:
@@ -125,10 +179,27 @@ def _get_current_value(settings_get, full_key):
         return None
 
 
-def _normalize_value(value):
-    """Normalize a value for comparison (bool -> int, etc.)."""
+def _normalize_value(value, option_type=None):
+    """Normalize a value the way YunoHost stores it (bool -> int, select -> str, tags)."""
     if isinstance(value, bool):
         return 1 if value else 0
+    if option_type == "select" and isinstance(value, int):
+        return str(value)
+    if option_type == "number" and isinstance(value, str) and value.strip().isdigit():
+        return int(value.strip())
+    if option_type == "boolean" and isinstance(value, str):
+        lowered = value.strip().lower()
+        if lowered in YES:
+            return 1
+        if lowered in NO:
+            return 0
+    if option_type == "tags":
+        if value is None:
+            return ""
+        items = value if isinstance(value, list) else str(value).split(",")
+        return ",".join(str(i).strip() for i in items if str(i).strip())
+    if isinstance(value, str):
+        return value.strip()
     return value
 
 
@@ -152,6 +223,7 @@ def main():
         try:
             # Build option_id -> full key path mapping from the TOML definition
             key_path_map = _build_key_path_map()
+            type_map = _build_type_map()
 
             # Validate requested settings
             for key in desired:
@@ -159,6 +231,13 @@ def main():
                     module.fail_json(
                         msg="Unknown setting '%s'. Available: %s"
                         % (key, ", ".join(sorted(key_path_map.keys()))),
+                    )
+                if type_map.get(key) in READONLY_TYPES:
+                    module.fail_json(msg="Setting '%s' is read-only" % key)
+                if key in UNSUPPORTED_SETTINGS:
+                    module.fail_json(
+                        msg="Setting '%s' is write-only and cannot be managed "
+                        "idempotently" % key,
                     )
 
             # Read current values — some may fail if they depend on a
@@ -172,7 +251,7 @@ def main():
             # Compute diff
             changed_settings = {}
             for key, desired_value in desired.items():
-                normalized = _normalize_value(desired_value)
+                normalized = _normalize_value(desired_value, type_map.get(key))
                 current_value = current.get(key)
                 if current_value != normalized:
                     changed_settings[key] = {
@@ -180,18 +259,24 @@ def main():
                         "after": normalized,
                     }
 
+            secret_keys = {k for k in desired if type_map.get(k) == "password"}
+            masked_changes = {
+                k: ({"before": MASK, "after": MASK} if k in secret_keys else v)
+                for k, v in changed_settings.items()
+            }
+
             if not changed_settings:
                 module.exit_json(
                     changed=False,
                     changed_settings={},
-                    current_settings=current,
+                    current_settings=_mask(current, secret_keys),
                 )
 
             if module.check_mode:
                 module.exit_json(
                     changed=True,
-                    changed_settings=changed_settings,
-                    current_settings=current,
+                    changed_settings=masked_changes,
+                    current_settings=_mask(current, secret_keys),
                 )
 
             # Apply all changed settings at once using the `args` parameter.
@@ -201,7 +286,7 @@ def main():
             from urllib.parse import urlencode
 
             args_dict = {
-                key: _normalize_value(desired[key]) for key in changed_settings
+                key: changed_settings[key]["after"] for key in changed_settings
             }
             settings_set(args=urlencode(args_dict))
 
@@ -212,11 +297,11 @@ def main():
 
             module.exit_json(
                 changed=True,
-                changed_settings=changed_settings,
-                current_settings=final,
+                changed_settings=masked_changes,
+                current_settings=_mask(final, secret_keys),
                 diff=build_diff(
-                    {k: v["before"] for k, v in changed_settings.items()},
-                    {k: v["after"] for k, v in changed_settings.items()},
+                    {k: v["before"] for k, v in masked_changes.items()},
+                    {k: v["after"] for k, v in masked_changes.items()},
                     header="yunohost settings",
                 ),
             )

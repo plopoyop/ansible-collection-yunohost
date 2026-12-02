@@ -49,7 +49,9 @@ SETTING_VALUES = {
     "ssh_port": 22,
     "ssh_password_authentication": 1,
     "ssh_compatibility": "modern",
-    "admin_strength": 1,
+    "admin_strength": "1",
+    "dns_custom_resolvers_list": "1.1.1.1,9.9.9.9",
+    "smtp_relay_password": "oldpass",
     "nginx_redirect_to_https": 1,
     "smtp_relay_enabled": 0,
     "smtp_relay_host": "",
@@ -103,6 +105,24 @@ KEY_TO_OPTION = {
     "security.nginx.nginx_redirect_to_https": "nginx_redirect_to_https",
     "email.smtp.smtp_relay_enabled": "smtp_relay_enabled",
     "email.smtp.smtp_relay_host": "smtp_relay_host",
+    "misc.network.dns_custom_resolvers_list": "dns_custom_resolvers_list",
+    "security.root_access.root_password": "root_password",
+    "security.root_access.root_access_explain": "root_access_explain",
+    "email.smtp.smtp_relay_password": "smtp_relay_password",
+}
+
+MOCK_TYPE_MAP = {
+    "admin_strength": "select",
+    "ssh_compatibility": "select",
+    "ssh_port": "number",
+    "ssh_password_authentication": "boolean",
+    "nginx_redirect_to_https": "boolean",
+    "smtp_relay_enabled": "boolean",
+    "smtp_relay_host": "string",
+    "dns_custom_resolvers_list": "tags",
+    "root_password": "password",
+    "root_access_explain": "alert",
+    "smtp_relay_password": "password",
 }
 
 
@@ -161,6 +181,7 @@ def _run_module(mock_settings, args, values=None):
     mod.check_yunohost = MagicMock()
     mod.init_yunohost = MagicMock(return_value=MagicMock())
     mod._build_key_path_map = MagicMock(return_value=MOCK_KEY_PATH_MAP)
+    mod._build_type_map = MagicMock(return_value=MOCK_TYPE_MAP)
     if values is None:
         values = dict(SETTING_VALUES)
     mock_settings.settings_get.side_effect = lambda **kw: _mock_settings_get(
@@ -233,6 +254,58 @@ class TestIdempotency:
         assert data["changed"] is False
         assert data["changed_settings"] == {}
         mock_settings.settings_set.assert_not_called()
+
+    @pytest.mark.parametrize(
+        "settings",
+        [
+            {"admin_strength": 1},
+            {"admin_strength": "1"},
+            {"dns_custom_resolvers_list": ["1.1.1.1", "9.9.9.9"]},
+            {"dns_custom_resolvers_list": "1.1.1.1, 9.9.9.9"},
+            {"ssh_port": "22"},
+            {"ssh_password_authentication": "yes"},
+            {"nginx_redirect_to_https": "true"},
+            {"ssh_compatibility": " modern "},
+        ],
+    )
+    def test_typed_values_idempotent(self, mock_yunohost, ansible_module, settings):
+        with pytest.raises(AnsibleExitJson) as result:
+            _run_module(mock_yunohost, {"settings": settings})
+
+        assert result.value.args[0]["changed"] is False
+        mock_yunohost.settings_set.assert_not_called()
+
+    def test_tags_list_sent_as_string(self, mock_yunohost, ansible_module):
+        with pytest.raises(AnsibleExitJson):
+            _run_module(
+                mock_yunohost,
+                {"settings": {"dns_custom_resolvers_list": ["8.8.8.8", "9.9.9.9"]}},
+            )
+
+        args = mock_yunohost.settings_set.call_args.kwargs["args"]
+        assert args == "dns_custom_resolvers_list=8.8.8.8%2C9.9.9.9"
+
+    def test_password_masked(self, mock_yunohost, ansible_module):
+        with pytest.raises(AnsibleExitJson) as result:
+            _run_module(mock_yunohost, {"settings": {"smtp_relay_password": "newpass"}})
+
+        data = result.value.args[0]
+        assert "oldpass" not in json.dumps(data)
+        assert "newpass" not in json.dumps(data)
+        assert data["current_settings"]["smtp_relay_password"] == "********"
+
+    def test_readonly_rejected(self, mock_yunohost, ansible_module):
+        with pytest.raises(AnsibleFailJson) as result:
+            _run_module(mock_yunohost, {"settings": {"root_access_explain": "x"}})
+
+        assert "read-only" in result.value.args[0]["msg"]
+
+    def test_root_password_rejected(self, mock_yunohost, ansible_module):
+        with pytest.raises(AnsibleFailJson) as result:
+            _run_module(mock_yunohost, {"settings": {"root_password": "x"}})
+
+        assert "write-only" in result.value.args[0]["msg"]
+        mock_yunohost.settings_set.assert_not_called()
 
     def test_bool_normalization(self, mock_yunohost, ansible_module):
         """Boolean True/False are normalized to 1/0 for comparison."""
@@ -371,3 +444,33 @@ class TestErrorHandling:
         data = result.value.args[0]
         assert data["failed"] is True
         assert "YunoHost" in data["msg"]
+
+
+class TestTomlParsing:
+    def test_maps_built_from_vendored_toml(self, monkeypatch):
+        import importlib
+        import os
+
+        toml_path = os.path.join(
+            os.path.dirname(__file__),
+            "..",
+            "_vendor",
+            "yunohost",
+            "share",
+            "config_global.toml",
+        )
+        if not os.path.exists(toml_path):
+            pytest.skip("YunoHost submodule not checked out")
+        pytest.importorskip("toml")
+        mod = importlib.reload(_get_mod())
+        monkeypatch.setattr(mod, "CONFIG_TOML_PATH", toml_path)
+
+        key_map = mod._build_key_path_map()
+        type_map = mod._build_type_map()
+
+        assert key_map["ssh_port"] == "security.ssh.ssh_port"
+        assert key_map["tmpfs_max_size"] == "misc.storage.tmpfs_max_size"
+        assert type_map["admin_strength"] == "select"
+        assert type_map["dns_custom_resolvers_list"] == "tags"
+        assert type_map["root_access_explain"] == "alert"
+        assert set(type_map) == set(key_map)
