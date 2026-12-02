@@ -11,6 +11,7 @@
 
 **Merged pull requests:**
 
+- fix\(deps\): update prek \(0.4.4 → 0.4.10\) [\#90](https://github.com/plopoyop/ansible-collection-yunohost/pull/90) ([plopoyop](https://github.com/plopoyop))
 - feat\(deps\): update git \(2.54.0 → 2.55.0\) [\#86](https://github.com/plopoyop/ansible-collection-yunohost/pull/86) ([plopoyop](https://github.com/plopoyop))
 - fix\(deps\): update ansible-doctor \(8.3.2 → 8.3.3\) [\#80](https://github.com/plopoyop/ansible-collection-yunohost/pull/80) ([plopoyop](https://github.com/plopoyop))
 
