@@ -1,6 +1,6 @@
 ---
 # @meta description: >
-#   Install YunoHost on a fresh Debian 12 (Bookworm) system.
+#   Install YunoHost on a fresh Debian 12 (Bookworm) or 13 (Trixie) system.
 #   Converted from the official install script at https://install.yunohost.org/.
 #   This role performs all steps up to (but not including) the post-installation.
 # @meta author: plopoyop
@@ -8,13 +8,14 @@
 
 galaxy_info:
   author: plopoyop
-  description: Install YunoHost on a Debian Bookworm system
+  description: Install YunoHost on a Debian Bookworm or Trixie system
   license: GPL-2.0-or-later
   min_ansible_version: "2.15"
   platforms:
     - name: Debian
       versions:
         - bookworm
+        - trixie
   galaxy_tags:
     - yunohost
     - selfhosting

@@ -1,9 +1,12 @@
 ---
 # Internal variables — not intended to be overridden by users.
 
-# Packages needed before dist-upgrade (perl fix + grub non-interactive upgrade)
+# Packages needed before dist-upgrade (perl fix)
 yunohost_install_pre_upgrade_packages:
   - libtext-iconv-perl
+
+# Packages upgraded (not installed) before dist-upgrade (grub non-interactive upgrade)
+yunohost_install_pre_upgrade_only_upgrade_packages:
   - grub-common
   - grub2-common
 
@@ -22,11 +25,32 @@ yunohost_install_predeps:
   - locales
   - python3-debian
 
+# YunoHost apt repository per supported Debian codename
+yunohost_install_repos:
+  bookworm:
+    repo_url: "http://forge.yunohost.org/debian/"
+    gpg_key_url: "https://forge.yunohost.org/yunohost_bookworm.asc"
+  trixie:
+    repo_url: "https://repo.yunohost.org/debian/"
+    gpg_key_url: "https://repo.yunohost.org/keys/yunohost_trixie.asc"
+    keyring: "/usr/share/keyrings/yunohost-trixie.gpg"
+
 # Main YunoHost packages to install
 yunohost_install_packages:
   - yunohost
   - yunohost-admin
   - postfix
+
+# Extra packages per Debian codename. On trixie, python3-setuptools must be
+# installed before yunohost (dependency loop not handled by apt).
+yunohost_install_codename_predeps:
+  bookworm: []
+  trixie:
+    - python3-setuptools
+yunohost_install_codename_packages:
+  bookworm: []
+  trixie:
+    - yunohost-portal
 
 # Packages that conflict with YunoHost
 yunohost_install_conflicting_packages:
@@ -69,3 +93,9 @@ yunohost_install_debconf_preseeds:
     no_log: false
     entries:
       - { question: postsrsd/domain, value: yunohost.org, vtype: string }
+
+# Repository components for the selected channel
+yunohost_install_repo_components: >-
+  {{ 'stable' if yunohost_install_distrib == 'stable' else
+     'stable testing' if yunohost_install_distrib == 'testing' else
+     'stable testing unstable' }}

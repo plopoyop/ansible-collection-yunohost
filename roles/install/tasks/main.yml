@@ -1,5 +1,5 @@
 ---
-# Install YunoHost on a Debian Bookworm system.
+# Install YunoHost on a Debian Bookworm (YunoHost 12) or Trixie (YunoHost 13) system.
 #
 # Converted from the official install script: https://install.yunohost.org/
 # This role performs all steps up to (but not including) the post-installation.

@@ -7,12 +7,64 @@
     types: deb
     uris: "{{ yunohost_install_repo_url }}"
     suites: "{{ yunohost_install_debian_codename }}"
-    components: >-
-      {{ 'stable' if yunohost_install_distrib == 'stable' else
-         'stable testing' if yunohost_install_distrib == 'testing' else
-         'stable testing unstable' }}
+    components: "{{ yunohost_install_repo_components }}"
     signed_by: "{{ yunohost_install_gpg_key_url }}"
   notify: Update apt cache
+  when: yunohost_install_debian_codename == 'bookworm'
+
+# YunoHost 13 manages yunohost.sources and its keyring through regen-conf (category apt):
+# write them exactly like the install script, and leave them to YunoHost once its package is installed.
+- name: Configure YunoHost apt repository (Trixie)
+  when: yunohost_install_debian_codename == 'trixie'
+  block:
+    - name: Check whether YunoHost already manages the apt sources
+      ansible.builtin.stat:
+        path: "/usr/share/yunohost/conf/apt/sources.list.d/yunohost.sources"
+      register: yunohost_install_managed_sources
+
+    - name: Check YunoHost repository keyring
+      ansible.builtin.stat:
+        path: "{{ yunohost_install_repos.trixie.keyring }}"
+      register: yunohost_install_keyring
+
+    - name: Download YunoHost repository key
+      ansible.builtin.uri:
+        url: "{{ yunohost_install_gpg_key_url }}"
+        return_content: true
+      register: yunohost_install_gpg_key
+      when: not yunohost_install_keyring.stat.exists or yunohost_install_keyring.stat.size == 0
+
+    - name: Install YunoHost repository keyring
+      ansible.builtin.command:
+        cmd: "gpg --dearmor --yes -o {{ yunohost_install_repos.trixie.keyring }}"
+        stdin: "{{ yunohost_install_gpg_key.content }}"
+      changed_when: true
+      notify: Update apt cache
+      when: yunohost_install_gpg_key is not skipped
+
+    - name: Ensure YunoHost repository keyring is readable by apt
+      ansible.builtin.file:
+        path: "{{ yunohost_install_repos.trixie.keyring }}"
+        owner: "root"
+        group: "root"
+        mode: "0644"
+      notify: Update apt cache
+      when: yunohost_install_keyring.stat.exists or yunohost_install_gpg_key is not skipped
+
+    - name: Write YunoHost apt sources
+      ansible.builtin.copy:
+        dest: "/etc/apt/sources.list.d/yunohost.sources"
+        content: |
+          Types: deb
+          URIs: {{ yunohost_install_repo_url }}
+          Suites: trixie
+          Components: {{ yunohost_install_repo_components }}
+          Signed-By: {{ yunohost_install_repos.trixie.keyring }}
+        owner: "root"
+        group: "root"
+        mode: "0644"
+      notify: Update apt cache
+      when: not yunohost_install_managed_sources.stat.exists
 
 - name: Flush handlers to update apt cache now
   ansible.builtin.meta: flush_handlers

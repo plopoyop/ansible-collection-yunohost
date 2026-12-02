@@ -3,7 +3,7 @@
 # Molecule calls this playbook with `molecule verify`.
 - name: Verify
   hosts: all
-  gather_facts: false
+  gather_facts: true
   tasks:
     - name: Check that YunoHost package is installed
       ansible.builtin.command: dpkg -s yunohost
@@ -20,6 +20,11 @@
     - name: Check that yunohost-admin package is installed
       ansible.builtin.command: dpkg -s yunohost-admin
       changed_when: false
+
+    - name: Check that yunohost-portal package is installed
+      ansible.builtin.command: dpkg -s yunohost-portal
+      changed_when: false
+      when: ansible_facts["distribution_release"] == "trixie"
 
     - name: Check that postfix package is installed
       ansible.builtin.command: dpkg -s postfix

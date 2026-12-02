@@ -1,6 +1,6 @@
 # install
 
- Install YunoHost on a fresh Debian 12 (Bookworm) system.
+ Install YunoHost on a fresh Debian 12 (Bookworm) or 13 (Trixie) system.
 Converted from the official install script at https://install.yunohost.org/.
 This role performs all steps up to (but not including) the post-installation.
 
@@ -8,15 +8,10 @@ This role performs all steps up to (but not including) the post-installation.
 
 - [Requirements](#requirements)
 - [Default Variables](#default-variables)
-  - [yunohost_install_conflicting_packages](#yunohost_install_conflicting_packages)
-  - [yunohost_install_debconf_preseeds](#yunohost_install_debconf_preseeds)
   - [yunohost_install_debian_codename](#yunohost_install_debian_codename)
   - [yunohost_install_distrib](#yunohost_install_distrib)
   - [yunohost_install_force](#yunohost_install_force)
   - [yunohost_install_gpg_key_url](#yunohost_install_gpg_key_url)
-  - [yunohost_install_packages](#yunohost_install_packages)
-  - [yunohost_install_pre_upgrade_packages](#yunohost_install_pre_upgrade_packages)
-  - [yunohost_install_predeps](#yunohost_install_predeps)
   - [yunohost_install_repo_url](#yunohost_install_repo_url)
   - [yunohost_install_upgrade_system](#yunohost_install_upgrade_system)
 - [Dependencies](#dependencies)
@@ -31,72 +26,25 @@ This role performs all steps up to (but not including) the post-installation.
 
 ## Default Variables
 
-### yunohost_install_conflicting_packages
-
-#### Default value
-
-```YAML
-yunohost_install_conflicting_packages:
-  - bind9
-  - apache2
-```
-
-### yunohost_install_debconf_preseeds
-
-#### Default value
-
-```YAML
-yunohost_install_debconf_preseeds:
-  slapd:
-    no_log: true
-    entries:
-      - {question: slapd/password1, value: yunohost, vtype: password}
-      - {question: slapd/password2, value: yunohost, vtype: password}
-      - {question: slapd/domain, value: yunohost.org, vtype: string}
-      - {question: shared/organization, value: yunohost.org, vtype: string}
-      - {question: slapd/allow_ldap_v2, value: 'false', vtype: boolean}
-      - {question: slapd/invalid_config, value: 'true', vtype: boolean}
-      - {question: slapd/backend, value: MDB, vtype: select}
-  postfix:
-    no_log: false
-    entries:
-      - {question: postfix/main_mailer_type, value: Internet Site, vtype: select}
-      - {question: postfix/mailname, value: /etc/mailname, vtype: string}
-  nslcd:
-    no_log: true
-    entries:
-      - {question: nslcd/ldap-bindpw, value: '', vtype: password}
-      - {question: nslcd/ldap-starttls, value: 'false', vtype: boolean}
-      - {question: nslcd/ldap-reqcert, value: '', vtype: select}
-      - {question: nslcd/ldap-uris, value: ldap://localhost/, vtype: string}
-      - {question: nslcd/ldap-binddn, value: '', vtype: string}
-      - {question: nslcd/ldap-base, value: 'dc=yunohost,dc=org', vtype: string}
-  libnss-ldapd:
-    no_log: false
-    entries:
-      - {question: libnss-ldapd/nsswitch, value: 'group, passwd, shadow', vtype:
-          multiselect}
-  postsrsd:
-    no_log: false
-    entries:
-      - {question: postsrsd/domain, value: yunohost.org, vtype: string}
-```
-
 ### yunohost_install_debian_codename
 
-Debian codename to target
+Debian codename of the target: bookworm (YunoHost 12) or trixie (YunoHost 13).
+Detected from the target system, must match it.
 
 **_Type:_** string<br />
 
 #### Default value
 
 ```YAML
-yunohost_install_debian_codename: bookworm
+yunohost_install_debian_codename: "{{ ansible_facts['distribution_release'] }}"
 ```
 
 ### yunohost_install_distrib
 
-YunoHost distribution channel
+YunoHost distribution channel (stable, testing, unstable).
+YunoHost 13 on Debian 13 (Trixie) is only available in testing and unstable.
+On Trixie, YunoHost manages the apt sources from the postinstall on and resets them
+to the official repository with the stable and testing components.
 
 **_Type:_** string<br />
 
@@ -108,7 +56,8 @@ yunohost_install_distrib: stable
 
 ### yunohost_install_force
 
-Skip pre-flight checks (docker detection, bind9/apache2 conflict)
+Skip pre-flight checks (docker detection, bind9/apache2 conflict).
+Does not bypass the release and channel checks.
 
 **_Type:_** boolean<br />
 
@@ -120,68 +69,26 @@ yunohost_install_force: false
 
 ### yunohost_install_gpg_key_url
 
-YunoHost GPG key URL (used by deb822_repository signed_by)
+YunoHost GPG key URL (defaults to the one matching the Debian codename)
 
 **_Type:_** string<br />
 
 #### Default value
 
 ```YAML
-yunohost_install_gpg_key_url: https://forge.yunohost.org/yunohost_bookworm.asc
-```
-
-### yunohost_install_packages
-
-#### Default value
-
-```YAML
-yunohost_install_packages:
-  - yunohost
-  - yunohost-admin
-  - postfix
-```
-
-### yunohost_install_pre_upgrade_packages
-
-#### Default value
-
-```YAML
-yunohost_install_pre_upgrade_packages:
-  - libtext-iconv-perl
-  - grub-common
-  - grub2-common
-```
-
-### yunohost_install_predeps
-
-#### Default value
-
-```YAML
-yunohost_install_predeps:
-  - lsb-release
-  - dialog
-  - curl
-  - gnupg
-  - apt-transport-https
-  - adduser
-  - debconf
-  - debconf-utils
-  - debhelper
-  - dh-autoreconf
-  - locales
-  - python3-debian
+yunohost_install_gpg_key_url: '{{ yunohost_install_repos[yunohost_install_debian_codename].gpg_key_url }}'
 ```
 
 ### yunohost_install_repo_url
 
-YunoHost Debian repository base URL
+YunoHost Debian repository base URL (defaults to the one matching the Debian codename)
 
 **_Type:_** string<br />
 
 #### Default value
 
 ```YAML
-yunohost_install_repo_url: http://forge.yunohost.org/debian/
+yunohost_install_repo_url: '{{ yunohost_install_repos[yunohost_install_debian_codename].repo_url }}'
 ```
 
 ### yunohost_install_upgrade_system

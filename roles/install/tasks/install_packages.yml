@@ -8,9 +8,28 @@
     loop_var: yunohost_install_preseed
     label: "{{ yunohost_install_preseed.key }}"
 
+- name: Install release-specific pre-dependencies
+  ansible.builtin.apt:
+    name: "{{ yunohost_install_codename_predeps[yunohost_install_debian_codename] }}"
+    state: present
+  environment:
+    DEBIAN_FRONTEND: noninteractive
+  register: yunohost_install_codename_predeps_result
+  when: yunohost_install_codename_predeps[yunohost_install_debian_codename] | length > 0
+
+# Like apt-get --mark-auto: only packages freshly installed by the task above
+- name: Mark release-specific pre-dependencies as automatically installed # noqa: no-handler
+  ansible.builtin.command:
+    cmd: "apt-mark auto {{ yunohost_install_codename_predeps[yunohost_install_debian_codename] | join(' ') }}"
+  environment:
+    LC_ALL: "C"
+  register: yunohost_install_mark_auto
+  changed_when: yunohost_install_mark_auto.stdout_lines | reject("search", "was already set") | list | length > 0
+  when: yunohost_install_codename_predeps_result is changed
+
 - name: Install YunoHost packages
   ansible.builtin.apt:
-    name: "{{ yunohost_install_packages }}"
+    name: "{{ yunohost_install_packages + yunohost_install_codename_packages[yunohost_install_debian_codename] }}"
     state: present
     install_recommends: true
     dpkg_options: force-confold

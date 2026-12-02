@@ -14,6 +14,16 @@
   environment:
     DEBIAN_FRONTEND: noninteractive
 
+- name: Upgrade grub non-interactively if installed # noqa: package-latest
+  ansible.builtin.apt:
+    name: "{{ yunohost_install_pre_upgrade_only_upgrade_packages }}"
+    state: latest
+    only_upgrade: true
+    dpkg_options: force-confold
+  failed_when: false
+  environment:
+    DEBIAN_FRONTEND: noninteractive
+
 - name: Run dist-upgrade
   ansible.builtin.apt:
     upgrade: dist
