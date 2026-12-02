@@ -9,6 +9,10 @@
 - feat\(deps\): update pre-commit hook ansible/ansible-lint \(v26.6.0 → v26.8.0\) [\#93](https://github.com/plopoyop/ansible-collection-yunohost/pull/93) ([plopoyop](https://github.com/plopoyop))
 - fix\(deps\): update pre-commit hook astral-sh/ruff-pre-commit \(v0.15.19 → v0.15.22\) [\#82](https://github.com/plopoyop/ansible-collection-yunohost/pull/82) ([plopoyop](https://github.com/plopoyop))
 
+**Merged pull requests:**
+
+- fix\(deps\): update ansible-doctor \(8.3.2 → 8.3.3\) [\#80](https://github.com/plopoyop/ansible-collection-yunohost/pull/80) ([plopoyop](https://github.com/plopoyop))
+
 ## [1.1.0](https://github.com/plopoyop/ansible-collection-yunohost/tree/1.1.0) (2026-12-02)
 
 [Full Changelog](https://github.com/plopoyop/ansible-collection-yunohost/compare/1.0.0...1.1.0)
