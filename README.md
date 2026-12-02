@@ -14,7 +14,7 @@ Ansible collection to install and configure [YunoHost](https://yunohost.org) ser
 | Role | Description |
 |---|---|
 | `plopoyop.yunohost.install` | Install YunoHost on a fresh Debian 12 or 13 system |
-| `plopoyop.yunohost.configure` | Configure a YunoHost server (postinstall, settings, domains, users, firewall, apps, permissions) |
+| `plopoyop.yunohost.configure` | Configure a YunoHost server (postinstall, conf_regen hooks, settings, domains, users, firewall, apps, permissions) |
 
 ## Modules
 
@@ -29,6 +29,8 @@ Ansible collection to install and configure [YunoHost](https://yunohost.org) ser
 | `yunohost_app` | Manage applications (install, remove, upgrade) |
 | `yunohost_app_config` | Configure application settings through their config panel |
 | `yunohost_permission` | Manage app permissions (who can access what) |
+| `yunohost_regenconf_hook` | Manage custom conf_regen hooks (customise nginx, postfix, ssh... configuration) |
+| `yunohost_regenconf` | Regenerate system configuration (regen-conf) with check and diff support |
 
 ## Quick start
 

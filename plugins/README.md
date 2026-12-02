@@ -13,6 +13,8 @@
 | `yunohost_app` | Manage applications (install, remove, upgrade, change URL) |
 | `yunohost_app_config` | Configure application config panel settings (secrets masked) |
 | `yunohost_permission` | Manage app permissions (who can access what) |
+| `yunohost_regenconf` | Run regen-conf (dry run first, hook failures reported) |
+| `yunohost_regenconf_hook` | Manage custom conf_regen hooks with rollback on failure |
 
 All modules require `become: true` (root access) on the target YunoHost server.
 
