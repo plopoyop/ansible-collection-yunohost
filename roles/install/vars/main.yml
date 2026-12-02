@@ -1,9 +1,12 @@
 ---
 # Internal variables — not intended to be overridden by users.
 
-# Packages needed before dist-upgrade (perl fix + grub non-interactive upgrade)
+# Packages needed before dist-upgrade (perl fix)
 yunohost_install_pre_upgrade_packages:
   - libtext-iconv-perl
+
+# Packages upgraded (not installed) before dist-upgrade (grub non-interactive upgrade)
+yunohost_install_pre_upgrade_only_upgrade_packages:
   - grub-common
   - grub2-common
 
