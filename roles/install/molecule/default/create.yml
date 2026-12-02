@@ -156,7 +156,8 @@
         publish: "{{ item.published_ports | default(omit) }}"
         security_opt: "{{ item.security_opts | default(omit) }}"
         systemd: "{{ item.systemd | default(omit) }}"
-        tmpfs: "{{ item.tmpfs | default(omit) }}"
+        # molecule.yml lists "path:options" (molecule >= 26.8 schema), podman_container wants a dict
+        tmpfs: "{{ dict(item.tmpfs | map('split', ':', 1)) if item.tmpfs is defined else omit }}"
         tty: "{{ item.tty | default(omit) }}"
         ulimits: "{{ item.ulimits | default(omit) }}"
         volume: "{{ item.volumes | default(omit) }}"

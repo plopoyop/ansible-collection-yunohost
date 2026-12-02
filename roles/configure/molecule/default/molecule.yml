@@ -19,8 +19,8 @@ platforms:
     privileged: true
     pre_build_image: true
     tmpfs:
-      /run: rw,nosuid,nodev
-      /tmp: rw,nosuid,nodev
+      - "/run:rw,nosuid,nodev"
+      - "/tmp:rw,nosuid,nodev"
     capabilities:
       - SYS_ADMIN
 
