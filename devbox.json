@@ -4,7 +4,7 @@
       "ansible-doctor@8.3.3",
       "ansible-lint@25.8.2",
       "git@2.55.0",
-      "go-task@3.48.0",
+      "go-task@3.52.0",
       "podman@6.1.4",
       "prek@0.4.10",
       "python314Packages.ansible@14.6.0",
