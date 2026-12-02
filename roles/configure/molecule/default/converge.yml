@@ -25,6 +25,17 @@
         domain: ynh.test
         password: "Us3rP4ss!"
 
+    yunohost_regenconf_hooks:
+      - category: "nginx"
+        name: "molecule"
+        content: |
+          #!/bin/bash
+          set -euo pipefail
+          [[ "$1" == "pre" ]] || exit 0
+          conf="$4/../nginx/etc/nginx/conf.d/security.conf.inc"
+          [[ -e "$conf" ]] || exit 0
+          echo "# managed by molecule hook" >> "$conf"
+
     yunohost_firewall_ports:
       - { port: 8080, comment: "Test port" }
 

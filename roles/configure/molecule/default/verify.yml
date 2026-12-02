@@ -75,3 +75,29 @@
           - "'1' in yunohost_verify_nginx.stdout or 'True' in yunohost_verify_nginx.stdout"
         fail_msg: "nginx_redirect_to_https is not enabled"
         success_msg: "nginx_redirect_to_https is enabled"
+
+    - name: Check conf_regen hook was applied # noqa: command-instead-of-module
+      ansible.builtin.command: grep -c "managed by molecule hook" /etc/nginx/conf.d/security.conf.inc
+      changed_when: false
+      register: yunohost_verify_hook
+
+    - name: Assert conf_regen hook applied once
+      ansible.builtin.assert:
+        that:
+          - yunohost_verify_hook.stdout == "1"
+        fail_msg: "The nginx conf_regen hook was not applied exactly once"
+        success_msg: "The nginx conf_regen hook is applied"
+
+    - name: Check regen-conf has nothing pending for nginx
+      plopoyop.yunohost.yunohost_regenconf:
+        names:
+          - "nginx"
+      check_mode: true
+      register: yunohost_verify_regenconf
+
+    - name: Assert nginx configuration is up to date
+      ansible.builtin.assert:
+        that:
+          - not yunohost_verify_regenconf.changed
+        fail_msg: "regen-conf would still change the nginx configuration"
+        success_msg: "nginx configuration is up to date"

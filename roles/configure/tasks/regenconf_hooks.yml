@@ -1,0 +1,17 @@
+---
+# Manage custom conf_regen hooks. Each changed hook regenerates its category
+# right away and is rolled back if the regeneration fails.
+
+- name: Manage conf_regen hooks
+  plopoyop.yunohost.yunohost_regenconf_hook:
+    category: "{{ yunohost_regenconf_hook_entry.category }}"
+    name: "{{ yunohost_regenconf_hook_entry.name }}"
+    priority: "{{ yunohost_regenconf_hook_entry.priority | default(99) }}"
+    content: "{{ yunohost_regenconf_hook_entry.content | default(omit) }}"
+    state: "{{ yunohost_regenconf_hook_entry.state | default('present') }}"
+    force: "{{ yunohost_regenconf_hook_entry.force | default(yunohost_regenconf_force) }}"
+  loop: "{{ yunohost_regenconf_hooks }}"
+  loop_control:
+    loop_var: yunohost_regenconf_hook_entry
+    label: "{{ yunohost_regenconf_hook_entry.category }}_{{ yunohost_regenconf_hook_entry.name }}"
+  no_log: "{{ yunohost_regenconf_hook_entry.no_log | default(false) }}"

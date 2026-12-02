@@ -1,8 +1,13 @@
 ---
-# Configure a YunoHost server: postinstall, domains, users, firewall, apps.
+# Configure a YunoHost server: postinstall, conf_regen hooks, settings, domains,
+# users, firewall, apps, permissions.
 
 - name: Run postinstall
   ansible.builtin.include_tasks: postinstall.yml
+
+- name: Manage conf_regen hooks
+  ansible.builtin.include_tasks: regenconf_hooks.yml
+  when: yunohost_regenconf_hooks | length > 0
 
 - name: Configure global settings
   ansible.builtin.include_tasks: settings.yml
