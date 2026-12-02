@@ -1,8 +1,12 @@
 # Changelog
 
-## [1.0.1](https://github.com/plopoyop/ansible-collection-yunohost/tree/1.0.1) (2026-12-02)
+## [1.1.0](https://github.com/plopoyop/ansible-collection-yunohost/tree/1.1.0) (2026-12-02)
 
-[Full Changelog](https://github.com/plopoyop/ansible-collection-yunohost/compare/1.0.0...1.0.1)
+[Full Changelog](https://github.com/plopoyop/ansible-collection-yunohost/compare/1.0.0...1.1.0)
+
+## 🚀 New Features
+
+- feat\(install\): support YunoHost 13 on Debian trixie [\#123](https://github.com/plopoyop/ansible-collection-yunohost/pull/123) ([plopoyop](https://github.com/plopoyop))
 
 ## ⚙️ Dependencies
 
