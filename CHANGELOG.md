@@ -7,6 +7,7 @@
 ## ⚙️ Dependencies
 
 - fix\(ci\): update renovatebot/github-action action \(v48.0.0 → v48.0.1\) [\#127](https://github.com/plopoyop/ansible-collection-yunohost/pull/127) ([plopoyop](https://github.com/plopoyop))
+- feat\(ci\)!: Update ubuntu \(24.04 → 26.04\) [\#100](https://github.com/plopoyop/ansible-collection-yunohost/pull/100) ([plopoyop](https://github.com/plopoyop))
 - feat\(deps\): update pre-commit hook ansible/ansible-lint \(v26.6.0 → v26.8.0\) [\#93](https://github.com/plopoyop/ansible-collection-yunohost/pull/93) ([plopoyop](https://github.com/plopoyop))
 - fix\(deps\): update pre-commit hook astral-sh/ruff-pre-commit \(v0.15.19 → v0.15.22\) [\#82](https://github.com/plopoyop/ansible-collection-yunohost/pull/82) ([plopoyop](https://github.com/plopoyop))
 
