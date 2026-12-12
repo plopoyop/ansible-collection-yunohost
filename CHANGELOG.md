@@ -18,6 +18,7 @@
 **Merged pull requests:**
 
 - feat\(deps\)!: Update devbox packages \(major\) [\#134](https://github.com/plopoyop/ansible-collection-yunohost/pull/134) ([plopoyop](https://github.com/plopoyop))
+- feat\(deps\): update devbox packages [\#131](https://github.com/plopoyop/ansible-collection-yunohost/pull/131) ([plopoyop](https://github.com/plopoyop))
 - feat\(deps\): update devbox packages [\#128](https://github.com/plopoyop/ansible-collection-yunohost/pull/128) ([plopoyop](https://github.com/plopoyop))
 - feat\(deps\): update go-task \(3.48.0 → 3.52.0\) [\#94](https://github.com/plopoyop/ansible-collection-yunohost/pull/94) ([plopoyop](https://github.com/plopoyop))
 - fix\(deps\): update prek \(0.4.4 → 0.4.10\) [\#90](https://github.com/plopoyop/ansible-collection-yunohost/pull/90) ([plopoyop](https://github.com/plopoyop))
