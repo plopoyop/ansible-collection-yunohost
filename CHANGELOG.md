@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.1.1](https://github.com/plopoyop/ansible-collection-yunohost/tree/1.1.1) (2026-12-12)
+## [1.1.1](https://github.com/plopoyop/ansible-collection-yunohost/tree/1.1.1) (2026-12-13)
 
 [Full Changelog](https://github.com/plopoyop/ansible-collection-yunohost/compare/1.1.0...1.1.1)
 
@@ -17,6 +17,7 @@
 
 **Merged pull requests:**
 
+- fix\(deps\): update ansible-lint \(26.11.0 → 26.11.1\) [\#135](https://github.com/plopoyop/ansible-collection-yunohost/pull/135) ([plopoyop](https://github.com/plopoyop))
 - feat\(deps\)!: Update devbox packages \(major\) [\#134](https://github.com/plopoyop/ansible-collection-yunohost/pull/134) ([plopoyop](https://github.com/plopoyop))
 - feat\(deps\): update devbox packages [\#131](https://github.com/plopoyop/ansible-collection-yunohost/pull/131) ([plopoyop](https://github.com/plopoyop))
 - feat\(deps\): update devbox packages [\#128](https://github.com/plopoyop/ansible-collection-yunohost/pull/128) ([plopoyop](https://github.com/plopoyop))
