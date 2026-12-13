@@ -17,6 +17,7 @@
 
 **Merged pull requests:**
 
+- feat\(deps\): update python314packages.ansible \(15.0.0 → 15.1.0\) [\#136](https://github.com/plopoyop/ansible-collection-yunohost/pull/136) ([plopoyop](https://github.com/plopoyop))
 - fix\(deps\): update ansible-lint \(26.11.0 → 26.11.1\) [\#135](https://github.com/plopoyop/ansible-collection-yunohost/pull/135) ([plopoyop](https://github.com/plopoyop))
 - feat\(deps\)!: Update devbox packages \(major\) [\#134](https://github.com/plopoyop/ansible-collection-yunohost/pull/134) ([plopoyop](https://github.com/plopoyop))
 - feat\(deps\): update devbox packages [\#131](https://github.com/plopoyop/ansible-collection-yunohost/pull/131) ([plopoyop](https://github.com/plopoyop))
