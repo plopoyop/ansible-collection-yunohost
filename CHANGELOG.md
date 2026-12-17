@@ -1,11 +1,12 @@
 # Changelog
 
-## [1.1.1](https://github.com/plopoyop/ansible-collection-yunohost/tree/1.1.1) (2026-12-16)
+## [1.1.1](https://github.com/plopoyop/ansible-collection-yunohost/tree/1.1.1) (2026-12-17)
 
 [Full Changelog](https://github.com/plopoyop/ansible-collection-yunohost/compare/1.1.0...1.1.1)
 
 ## ⚙️ Dependencies
 
+- fix\(ci\): update renovatebot/github-action action \(v48.0.2 → v48.0.3\) [\#138](https://github.com/plopoyop/ansible-collection-yunohost/pull/138) ([plopoyop](https://github.com/plopoyop))
 - fix\(deps\): update pre-commit hook astral-sh/ruff-pre-commit \(v0.17.6 → v0.17.7\) [\#133](https://github.com/plopoyop/ansible-collection-yunohost/pull/133) ([plopoyop](https://github.com/plopoyop))
 - fix\(ci\): update renovatebot/github-action action \(v48.0.1 → v48.0.2\) [\#132](https://github.com/plopoyop/ansible-collection-yunohost/pull/132) ([plopoyop](https://github.com/plopoyop))
 - feat\(deps\): update pre-commit hook astral-sh/ruff-pre-commit \(v0.15.22 → v0.17.6\) [\#130](https://github.com/plopoyop/ansible-collection-yunohost/pull/130) ([plopoyop](https://github.com/plopoyop))
