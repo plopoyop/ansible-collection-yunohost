@@ -20,6 +20,7 @@
 
 **Merged pull requests:**
 
+- fix\(deps\): update prek \(0.6.1 → 0.6.2\) [\#142](https://github.com/plopoyop/ansible-collection-yunohost/pull/142) ([plopoyop](https://github.com/plopoyop))
 - feat\(deps\): update devbox packages [\#141](https://github.com/plopoyop/ansible-collection-yunohost/pull/141) ([plopoyop](https://github.com/plopoyop))
 - fix\(deps\): update prek \(0.6.0 → 0.6.1\) [\#137](https://github.com/plopoyop/ansible-collection-yunohost/pull/137) ([plopoyop](https://github.com/plopoyop))
 - feat\(deps\): update python314packages.ansible \(15.0.0 → 15.1.0\) [\#136](https://github.com/plopoyop/ansible-collection-yunohost/pull/136) ([plopoyop](https://github.com/plopoyop))
